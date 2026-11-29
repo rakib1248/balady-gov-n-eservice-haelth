@@ -4,7 +4,7 @@ import { mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { createElement, type ReactElement } from "react";
 import type { DocumentProps } from "@react-pdf/renderer";
-import QRCode from "qrcode";
+import { certificateQrDataUrl } from "../src/lib/certificate-qr";
 import jsQR from "jsqr";
 import { PNG } from "pngjs";
 import { CertificatePdf2 } from "../src/lib/certificate-pdf2";
@@ -14,7 +14,15 @@ import type { CertificatePdfData } from "../src/lib/certificate-pdf";
 
 const { renderToBuffer } = createRequire(import.meta.url)("@react-pdf/renderer") as typeof import("@react-pdf/renderer");
 const verificationUrl = "https://example.invalid/verify/pdf2-existing-record-test-token-1234567890";
-const qrDataUrl = await QRCode.toDataURL(verificationUrl, { errorCorrectionLevel: "H", margin: 4, width: 960 });
+const qrDataUrl = await certificateQrDataUrl(verificationUrl);
+const qrPng = PNG.sync.read(Buffer.from(qrDataUrl.split(",")[1], "base64"));
+assert.equal(qrPng.width, 960);
+assert.equal(qrPng.height, 960);
+for (const [x, y] of [[0, 0], [959, 0], [0, 959], [959, 959], [20, 480], [480, 20]] as const) {
+  const offset: number = (y * qrPng.width + x) * 4;
+  assert.deepEqual([...qrPng.data.subarray(offset, offset + 4)], [255, 255, 255, 255], "QR quiet zone must be white");
+}
+assert.equal(jsQR(new Uint8ClampedArray(qrPng.data), qrPng.width, qrPng.height)?.data, verificationUrl);
 const full: CertificatePdfData = {
   fullName: "SAMPLE CERTIFICATE HOLDER", fullNameAr: "اسم تجريبي", identityNumber: "TEST-1234567890", gender: "OTHER",
   nationality: "Bangladeshi", nationalityAr: "بنجلاديش", profession: "Worker", professionAr: "عامل",

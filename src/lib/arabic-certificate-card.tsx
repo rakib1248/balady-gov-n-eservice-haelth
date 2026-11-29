@@ -88,8 +88,8 @@ export function ArabicCertificateFront({ data, photoDataUrl, qrDataUrl, image }:
         ? <Image src={photoDataUrl} style={{ width: "100%", height: "100%", objectFit: "contain" }}/>
         : <Text style={{ fontSize: 3.4, lineHeight: 1.4, width: "100%", textAlign: "center", direction: "rtl" }}>لا توجد صورة مسجلة</Text>}
     </View>
-    <View style={{ ...box(15, 303, 158, 176), ...frame }}>
-      <Image src={qrDataUrl} style={{ width: x(119), height: x(119), objectFit: "contain" }}/>
+    <View style={{ ...box(15, 303, 158, 176), border: "0.5 solid #a9c98d", backgroundColor: "#ffffff", alignItems: "center", justifyContent: "center" }}>
+      <Image src={qrDataUrl} style={{ width: x(145), height: x(145), objectFit: "contain" }}/>
     </View>
     <CardText value={data.fullNameAr || data.fullName} left={193} top={136} width={551} height={53} size={7.2} color="#087471" bold/>
     <CardText value={issuerLine} left={193} top={187} width={551} height={22} size={3.3} color="#53685e"/>

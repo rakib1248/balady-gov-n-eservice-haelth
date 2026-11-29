@@ -36,7 +36,7 @@ export function CertificatePdf2({ data, qrDataUrl, photoDataUrl }: WalletCertifi
       <View style={{ ...box(20, 134, 205, 205), border: "0.24 solid #85bd48", padding: 8 * scale, alignItems: "center", justifyContent: "center" }}>
         {photoDataUrl ? <Image src={photoDataUrl} style={{ width: "100%", height: "100%", objectFit: "contain" }}/> : <Text style={{ fontSize: 4, direction: "rtl", textAlign: "center" }}>لا توجد صورة مسجلة</Text>}
       </View>
-      <View style={{ ...box(20, 359, 205, 205), border: "0.24 solid #85bd48", padding: 6 * scale }}>
+      <View style={{ ...box(20, 359, 205, 205), border: "0.24 solid #85bd48", padding: 6 * scale, backgroundColor: "#ffffff", alignItems: "center", justifyContent: "center" }}>
         <Image src={qrDataUrl} style={{ width: "100%", height: "100%", objectFit: "contain" }}/>
       </View>
       <Value value={data.fullName || data.fullNameAr} left={250} top={176} width={738} height={46} size={6.4} name/>

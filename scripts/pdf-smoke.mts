@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import { createElement } from "react";
 import type { DocumentProps } from "@react-pdf/renderer";
 import type { ReactElement } from "react";
-import QRCode from "qrcode";
+import { certificateQrDataUrl } from "../src/lib/certificate-qr";
 import jsQR from "jsqr";
 import { PNG } from "pngjs";
 import { readArabicCardArtwork } from "../src/lib/arabic-certificate-card";
@@ -23,7 +23,7 @@ assert.equal(generatedToken.hash, createHash("sha256").update(generatedToken.tok
 assert.equal(decryptVerificationToken(generatedToken.ciphertext), generatedToken.token);
 assert.equal(generatedToken.ciphertext.includes(generatedToken.token), false);
 const url = "https://example.invalid/verify/smoke-token";
-const qrDataUrl = await QRCode.toDataURL(url);
+const qrDataUrl = await certificateQrDataUrl(url);
 const certificate = {
   data: {
     fullName: "Sample Person", fullNameAr: "اسم تجريبي", identityNumber: "TEST-0000", gender: "OTHER",

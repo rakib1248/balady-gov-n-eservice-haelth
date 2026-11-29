@@ -1,6 +1,6 @@
 import { GetObjectCommand } from "@aws-sdk/client-s3";
 import { renderToBuffer } from "@react-pdf/renderer";
-import QRCode from "qrcode";
+import { certificateQrDataUrl } from "@/lib/certificate-qr";
 import { NextRequest, NextResponse } from "next/server";
 import { getPdfLocale } from "@/lib/locale-server";
 import { readArabicCardArtwork } from "@/lib/arabic-certificate-card";
@@ -23,13 +23,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   try {
     const base = process.env.APP_BASE_URL ?? request.nextUrl.origin;
     const verificationUrl = `${base.replace(/\/$/, "")}/verify/${token}`;
-    const qrDataUrl = await QRCode.toDataURL(verificationUrl, {
-      errorCorrectionLevel: "H",
-      margin: 2,
-      width: 480,
-      type: "image/png",
-      color: { dark: "#19352a", light: "#ffffff" },
-    });
+    const qrDataUrl = await certificateQrDataUrl(verificationUrl);
 
     let photoDataUrl: string | undefined;
     const photo = result.certificate.photoAvailable ? await getPublicPhoto(token) : null;

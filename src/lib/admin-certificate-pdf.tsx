@@ -75,7 +75,7 @@ function EnglishCertificatePage({ data, verificationUrl, qrDataUrl, photoDataUrl
         <View style={[styles.media, {top: 37}]}>
           {photoDataUrl ? <Image src={photoDataUrl} style={[styles.image, {backgroundColor: "#fff"}]}/> : <Text style={styles.caption}>No photo on file</Text>}
         </View>
-        <View style={[styles.media, {top: 85.8}]}><Image src={qrDataUrl} style={styles.image}/></View>
+        <View style={[styles.media, {top: 85.8, backgroundColor: "#fff"}]}><Image src={qrDataUrl} style={styles.image}/></View>
         <View style={styles.name}>
           <Text style={{ ...fittedText(name, 157, 6.2, 2), fontFamily: /\p{Script=Arabic}/u.test(name) ? arabicFont : "Helvetica-Bold", color: teal, textAlign: "right" }}>{name}</Text>
         </View>

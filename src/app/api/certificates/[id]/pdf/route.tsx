@@ -1,6 +1,6 @@
 import { GetObjectCommand } from "@aws-sdk/client-s3";
 import { renderToBuffer } from "@react-pdf/renderer";
-import QRCode from "qrcode";
+import { certificateQrDataUrl } from "@/lib/certificate-qr";
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { requireRole } from "@/lib/authorization";
@@ -22,13 +22,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const token = decryptVerificationToken(certificate.verificationTokenCiphertext);
   const base = process.env.APP_BASE_URL ?? request.nextUrl.origin;
   const verificationUrl = `${base.replace(/\/$/, "")}/verify/${token}`;
-  const qrDataUrl = await QRCode.toDataURL(verificationUrl, {
-    errorCorrectionLevel: "H",
-    margin: 4,
-    width: 960,
-    type: "image/png",
-    color: { dark: "#19352a", light: "#ffffff" },
-  });
+  const qrDataUrl = await certificateQrDataUrl(verificationUrl);
   let photoDataUrl: string | undefined;
   if (certificate.photoKey) {
     const storage = getStorage();
