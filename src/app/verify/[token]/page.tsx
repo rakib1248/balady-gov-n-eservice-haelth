@@ -180,7 +180,7 @@ export default function VerifyPage() {
                       ["تاريخ انتهاء البرنامج التثقيفي", date(result.certificate.programExpiryDate)],
                       ["رقم الرخصة", result.certificate.licenseNumber],
                       [
-                        "إسم المنشأة",
+                        "اسم المنشأة",
                         value(
                           result.certificate.organization,
                           result.certificate.organizationAr,
