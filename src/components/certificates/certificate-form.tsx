@@ -27,8 +27,8 @@ const labelsEn: Record<string, string> = {
   fullNameAr: "Full name (Arabic)", fullName: "Full name", identityNumber: "Identity / residency number", gender: "Gender",
   nationalityAr: "Nationality (Arabic)", nationality: "Nationality (English)", professionAr: "Profession (Arabic)", profession: "Profession (English)",
   certificateNumber: "Certificate number", issueDate: "Issue date", expiryDate: "Expiry date", programExpiryDate: "Training program expiry",
-  hijriIssueDate: "Issue date (Hijri)", hijriExpiryDate: "Expiry date (Hijri)", organizationNameAr: "Organization name (Arabic)", organizationName: "Organization name (English)",
-  organizationNumber: "Organization number", licenseNumber: "License number", municipality: "Municipality", city: "Municipality branch / city", programType: "Education program type",
+  hijriIssueDate: "Issue date (Hijri)", hijriExpiryDate: "Expiry date (Hijri)", organizationNameAr: "Name of establishment (Arabic)", organizationName: "Name of establishment (English)",
+  organizationNumber: "Establishment number", licenseNumber: "License number", municipality: "Municipality", city: "Municipality branch / city", programType: "Education program type",
 };
 
 export default function CertificateForm({ initial, certificateId }: { initial?: Record<string, string>; certificateId?: string }) {

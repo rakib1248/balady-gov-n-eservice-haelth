@@ -158,13 +158,13 @@ export default function CertificateDetails() {
   const organizationFields: Field[] = certificate
     ? [
         {
-          label: "Organization name",
+          label: "Name of establishment",
           value: englishValue(
             certificate.organizationName,
             certificate.organizationNameAr,
           ),
         },
-        { label: "Organization number", value: certificate.organizationNumber },
+        { label: "Establishment number", value: certificate.organizationNumber },
         { label: "License number", value: certificate.licenseNumber },
       ]
     : [];
@@ -250,7 +250,7 @@ export default function CertificateDetails() {
               {renderFields(certificateFields)}
             </section>
             <section className="certificate-detail-section">
-              <h2>{txt("بيانات المنشأة", "Organization information")}</h2>
+              <h2>{txt("بيانات المنشأة", "Establishment information")}</h2>
               {renderFields(organizationFields)}
             </section>
             <p className="form-disclaimer">

@@ -12,7 +12,6 @@ assert.equal(certificateInput.safeParse(sample).success, true);
 assert.equal(certificateInput.safeParse({ ...sample, certificateNumber: "invalid number" }).success, false);
 assert.equal(certificateInput.safeParse({ ...sample, expiryDate: "2025-01-01" }).success, false);
 assert.equal(certificateInput.safeParse({ ...sample, issueDate: "2026-02-30" }).success, false);
-console.log("Certificate input validation smoke checks passed.");
 
 for (const blank of [undefined, null, "", "   "]) {
   const empty = Object.fromEntries(Object.keys(sample).map(key => [key, blank]));
@@ -20,3 +19,24 @@ for (const blank of [undefined, null, "", "   "]) {
 }
 assert.equal(certificateInput.safeParse({}).success, true);
 assert.equal(certificateInput.safeParse({ fullName: "Partial certificate" }).success, true);
+
+// Establishment identifiers are text: preserve leading zeroes on create/edit.
+const establishment = certificateInput.parse({
+  organizationName: "  Example Establishment  ",
+  organizationNameAr: "  منشأة تجريبية  ",
+  organizationNumber: "  00123456  ",
+});
+assert.equal(establishment.organizationName, "Example Establishment");
+assert.equal(establishment.organizationNameAr, "منشأة تجريبية");
+assert.equal(establishment.organizationNumber, "00123456");
+for (const field of ["organizationName", "organizationNameAr", "organizationNumber"] as const) {
+  for (const blank of [undefined, null, "", "   "]) {
+    assert.equal(certificateInput.parse({ [field]: blank })[field], null);
+  }
+  const limit = field === "organizationNumber" ? 60 : 160;
+  assert.equal(certificateInput.safeParse({ [field]: "a".repeat(limit) }).success, true);
+  for (const invalid of ["a", "a".repeat(limit + 1), 123456]) {
+    assert.equal(certificateInput.safeParse({ [field]: invalid }).success, false);
+  }
+}
+console.log("Certificate input validation smoke checks passed (including establishment fields).");
